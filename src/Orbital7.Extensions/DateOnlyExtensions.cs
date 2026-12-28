@@ -184,7 +184,7 @@ public static class DateOnlyExtensions
             for (int i = 0; i < 7; i++)
             {
                 if (startDate.AddDays(i).DayOfWeek == dayOfWeek)
-                    return date;
+                    return startDate.AddDays(i);
             }
         }
 

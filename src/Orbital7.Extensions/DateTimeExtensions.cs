@@ -329,17 +329,12 @@ public static class DateTimeExtensions
     public static DateTime RoundUpToEndOfQuarterHour(
         this DateTime dateTime)
     {
-        var minutes = 0;
-        if (dateTime.Minute > 45 && dateTime.Minute < 59)
-            minutes = 60;
-        else if (dateTime.Minute > 30 && dateTime.Minute <= 45)
-            minutes = 45;
-        else if (dateTime.Minute > 15 && dateTime.Minute <= 30)
-            minutes = 30;
-        else if (dateTime.Minute > 0 && dateTime.Minute <= 15)
-            minutes = 15;
+        var quarterHourTicks = TimeSpan.FromMinutes(15).Ticks;
+        var remainder = dateTime.Ticks % quarterHourTicks;
 
-        return dateTime.RoundDownToStartOfHour().AddMinutes(minutes);
+        return remainder == 0 ?
+            dateTime :
+            dateTime.AddTicks(quarterHourTicks - remainder);
     }
 
     public static DateTime RoundUpToDayOfWeek(
@@ -379,7 +374,7 @@ public static class DateTimeExtensions
             for (int i = 0; i < 7; i++)
             {
                 if (startDate.AddDays(i).DayOfWeek == dayOfWeek)
-                    return dateTime;
+                    return startDate.AddDays(i);
             }
         }
 
